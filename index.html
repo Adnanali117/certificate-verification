@@ -1,0 +1,185 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>UET Academy - Certificate Verification</title>
+<style>
+  body {
+    font-family: 'Inter', system-ui, Arial, sans-serif;
+    background: #f7f9fc;
+    color: #111827;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* ===== Header ===== */
+  header {
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 18px 20px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  }
+
+  header img {
+    height: 60px;
+    width: 60px;
+  }
+
+  header h1 {
+    color: #003399;
+    font-size: 28px;
+    font-weight: 700;
+    margin: 0;
+  }
+
+  /* ===== Main Card ===== */
+  .container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    min-height: 80vh;
+    padding: 20px;
+  }
+
+  .card {
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 16px;
+    max-width: 500px;
+    width: 100%;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+  }
+
+  .title {
+    font-size: 26px;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 30px;
+  }
+
+  input[type="text"] {
+    width: 100%;
+    padding: 16px;
+    font-size: 18px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    margin-bottom: 16px;
+    outline: none;
+  }
+
+  button {
+    width: 100%;
+    padding: 14px;
+    background: #003399;
+    color: white;
+    font-weight: 700;
+    font-size: 16px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+
+  button:hover {
+    background: #001f7a;
+  }
+
+  .result {
+    margin-top: 20px;
+    padding: 16px;
+    border-radius: 8px;
+    font-size: 18px;
+    display: none;
+  }
+
+  .valid {
+    background: #e6ffef;
+    color: #025220;
+    border: 1px solid #9fe7b8;
+  }
+
+  .invalid {
+    background: #ffecec;
+    color: #6b0b0b;
+    border: 1px solid #ffb4b4;
+  }
+
+  .meta {
+    text-align: center;
+    margin-top: 10px;
+    color: #666;
+    font-size: 14px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <img src="https://upload.wikimedia.org/wikipedia/en/7/7e/University_of_Engineering_and_Technology_Lahore_logo.png" alt="UET Logo" />
+  <h1>UET ACADEMY</h1>
+</header>
+
+<div class="container">
+  <div class="card">
+    <div class="title">Certificate Verification</div>
+    <input type="text" id="code" placeholder="Enter Certificate Code">
+    <button id="searchBtn">SEARCH</button>
+    <div id="result" class="result"></div>
+    <div class="meta"> <strong></strong> </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const VALID_CODE = '293173';
+  const NAME = 'M.Adnan Ali';
+  const COURSE = 'Safety Officer';
+
+  const input = document.getElementById('code');
+  const btn = document.getElementById('searchBtn');
+  const result = document.getElementById('result');
+
+  function showValid(){
+    result.className = 'result valid';
+    result.style.display = 'block';
+    result.innerHTML = 
+      '✅ <strong>Valid Certificate</strong>' +
+      '<div style="margin-top:8px">Name: <strong>' + NAME + '</strong></div>' +
+      '<div>Course: <strong>' + COURSE + '</strong></div>';
+  }
+
+  function showInvalid(){
+    result.className = 'result invalid';
+    result.style.display = 'block';
+    result.innerHTML = 
+      '❌ <strong>Invalid Certificate</strong>' +
+      '<div style="margin-top:8px">No matching record found.</div>';
+  }
+
+  function check(){
+    const code = input.value.trim();
+    if(!code){
+      result.style.display = 'block';
+      result.className = 'result invalid';
+      result.innerHTML = '⚠️ Please enter a certificate code.';
+      return;
+    }
+    if(code === VALID_CODE){
+      showValid();
+    } else {
+      showInvalid();
+    }
+  }
+
+  btn.addEventListener('click', check);
+  input.addEventListener('keydown', function(e){ if(e.key === 'Enter') check(); });
+})();
+</script>
+
+</body>
+</html>
